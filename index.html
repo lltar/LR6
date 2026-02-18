@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №6</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: 0.4s;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 500px;
+            transition: 0.4s;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            width: 220px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .dark-theme {
+            background: #121212;
+        }
+
+        .dark-theme .container {
+            background: #1f1f1f;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .highlight {
+            background-color: gold;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 id="title">Заголовок страницы</h1>
+
+    <p id="text">Это абзац текста для демонстрации работы с DOM "дада".</p>
+
+    <div id="mainBlock">
+        Это блок div
+    </div>
+
+    <div class="buttons">
+        <button class="primary" id="changeTitle">Изменить заголовок</button>
+        <button class="primary" id="changeColor">Изменить цвет текста</button>
+        <button class="danger" id="hideText">Скрыть текст</button>
+        <button class="primary" id="showText">Показать текст</button>
+        <button class="primary" id="addClass">Добавить класс</button>
+        <button class="primary" id="themeToggle">Переключить тему</button>
+    </div>
+
+</div>
+
+<script>
+
+    let title = document.querySelector("#title");
+    let text = document.querySelector("#text");
+    let block = document.querySelector("#mainBlock");
+
+    document.querySelector("#changeTitle").addEventListener("click", function () {
+        title.textContent = "Заголовок изменён через DOM";
+    });
+
+    document.querySelector("#changeColor").addEventListener("click", function () {
+        text.style.color = "blue";
+    });
+
+    document.querySelector("#hideText").addEventListener("click", function () {
+        text.classList.add("hidden");
+    });
+
+    document.querySelector("#showText").addEventListener("click", function () {
+        text.classList.remove("hidden");
+    });
+
+    document.querySelector("#addClass").addEventListener("click", function () {
+        block.classList.toggle("highlight");
+    });
+
+    document.querySelector("#themeToggle").addEventListener("click", function () {
+        document.body.classList.toggle("dark-theme");
+    });
+
+</script>
+
+</body>
+</html>
